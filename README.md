@@ -25,10 +25,22 @@ The anomaly detector catches most new attacks because it only needs to know what
 
 The two have opposite strengths, so a real system could combine them: theforest for known attacks, the anomaly detector for new ones.
 
+## Reducing false alarms
+
+I retrained the anomaly detector on normal traffic from two days (Friday
+and Monday) and tested it on Wednesday again, aiming for 10% false alarms.
+
+| Tested on Wednesday | Friday only | Friday + Monday |
+|---|---|---|
+| False alarms | 18.6% | 9.6% |
+| Attacks caught | 77% | 69.6% |
+| Attacks caught at equal false alarms (9.6%) | 68.8% | 69.6% |
+| AUC | 0.904 | 0.894 |
+
 ## Limitations
 
-- The anomaly detector learned "normal" from a single Friday afternoon. Normal traffic varies from day to day, so it raises more false alarms on other days and creates extra work for a security team.
-- All the data comes from a simulated lab network, which is less diverse and less unpredictable than a real network facing real attackers.
+- The anomaly detector learned "normal" from only two days in one network.
+  It would need retraining on any other network, and it still misses about 30% of the new attacks.
 
 ## Next steps
 
