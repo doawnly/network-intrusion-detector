@@ -3,3 +3,5 @@ data/
 .ipynb_checkpoints/
 __pycache__/
 captures/
+.DS_Store
+.DS_Store
